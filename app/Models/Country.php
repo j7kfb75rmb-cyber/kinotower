@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Country extends Model
 {
-    /** @use HasFactory<\Database\Factories\CountryFactory> */
     use HasFactory;
+
+    public $timestamps = false;
+
+    protected $fillable = ['name'];
+
+    public function films()
+    {
+        return $this->hasMany(Film::class);
+    }
 }

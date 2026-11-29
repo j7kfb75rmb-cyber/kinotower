@@ -2,16 +2,17 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $parents = Category::factory()->count(5)->create();
+
+        foreach ($parents as $parent) {
+            Category::factory()->count(2)->create(['parent_id' => $parent->id]);
+        }
     }
 }

@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Gender extends Model
 {
-    /** @use HasFactory<\Database\Factories\GenderFactory> */
     use HasFactory;
+
+    public $timestamps = false;
+
+    protected $fillable = ['name'];
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 }
