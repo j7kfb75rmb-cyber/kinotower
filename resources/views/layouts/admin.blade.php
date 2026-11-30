@@ -33,9 +33,24 @@
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
                     <li class="nav-item">
-                        <a href="{{ route('admin.dashboard') }}" class="nav-link active">
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>Главная</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.countries.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.countries.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-globe"></i>
+                            <p>Страны</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.categories.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-film"></i>
+                            <p>Жанры</p>
                         </a>
                     </li>
                 </ul>
@@ -46,6 +61,13 @@
     <div class="content-wrapper">
         <section class="content pt-3">
             <div class="container-fluid">
+                @if (session('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-danger">{{ session('error') }}</div>
+                @endif
+
                 @yield('content')
             </div>
         </section>
