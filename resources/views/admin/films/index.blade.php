@@ -53,7 +53,7 @@
                         <th>Год</th>
                         <th>Мин.</th>
                         <th>Возраст</th>
-                        <th style="width: 320px">Действия</th>
+                        <th style="width: 430px">Действия</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,6 +68,8 @@
                             <td>{{ $film->age }}+</td>
                             <td>
                                 <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-sm btn-info">Жанры</a>
+                                <a href="{{ route('admin.reviews.index', ['film_id' => $film->id]) }}" class="btn btn-sm btn-secondary">Отзывы</a>
+                                <a href="{{ route('admin.ratings.index', ['film_id' => $film->id]) }}" class="btn btn-sm btn-secondary">Оценки</a>
                                 <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-sm btn-warning">Изменить</a>
                                 <form action="{{ route('admin.films.destroy', $film) }}" method="POST" class="d-inline"
                                       onsubmit="return confirm('Удалить фильм?')">

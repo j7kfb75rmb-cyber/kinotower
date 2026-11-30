@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             AdminSeeder::class,
             FilmSeeder::class,
+            UserSeeder::class,
+            ReviewSeeder::class,
+            RatingSeeder::class,
         ]);
     }
 }
