@@ -1,5 +1,5 @@
 <?php
-
+use Illuminate\Http\Request;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -26,5 +26,8 @@ $middleware->redirectGuestsTo(fn () => route('admin.login'));
 $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->shouldRenderJsonWhen(
+        fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
+    );
+    
     })->create();
